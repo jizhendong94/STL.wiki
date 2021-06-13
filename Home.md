@@ -11,7 +11,7 @@ STL里面的空间配置器主要分为两级，一级空间配置器(__malloc_a
 
 ## 1.2 一级空间配置器
 
-![一级空间配置器执行流程](https://blog.csdn.net/qq_32642107/article/details/102489190)
+[一级空间配置器执行流程](https://blog.csdn.net/qq_32642107/article/details/102489190)
 
 
 
