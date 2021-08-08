@@ -6,7 +6,8 @@ vector<int> iv(ia,ia+5);
 ```
 
 ## 6.3.1 accumulate
-
+算法accumulate用来计算init和区间[first,last)内所有元素的和，注意，你一定要提供一个初始值init，这样做的原因是当区间为空区间时仍然能获得一个明确的定义。
+如果想要过去区间[first,last)内的总和，应该将init设置为0
 ```C++
 cout<<accumulate(iv.begin(),iv.end(),0)<<endl;
 //15 0 + 1 + 2 + 3 + 4 + 5
@@ -33,3 +34,12 @@ T accumulate(InputIterator first,InputIterator last,T int,BinaryOperation binary
     return init;
 }
 ```
+
+## 6.3.2  inner_product 
+```C++
+    cout<<inner_product(iv.begin(),iv.end(),iv.begin(),10)<<endl;
+    //65 10 + 1*1 + 2*2 + 3*3 + 4*4 + 5*5 
+    cout<<inner_product(iv.begin(),iv.end(),iv.begin(),10,minus<int>(),plus<int>())<<endl;
+    //-20 10 - 1+1 - 2+2 - 3+3 - 4+4 - 5+5 
+``` 
+
