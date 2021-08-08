@@ -24,4 +24,12 @@ T accumulate(InputIterator first, InputIterator last, T init){
     return init;
 }
 ```
-
+版本2
+```C++
+template<class InputIterator,class T,class BinaryOperation>
+T accumulate(InputIterator first,InputIterator last,T int,BinaryOperation binary_op){
+    for( ; first != last; ++first)
+        init = binary_op(init,*first); //对每一个元素执行一次二元操作
+    return init;
+}
+```
