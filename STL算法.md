@@ -36,10 +36,33 @@ T accumulate(InputIterator first,InputIterator last,T int,BinaryOperation binary
 ```
 
 ## 6.3.2  inner_product 
+算法inner_product能够计算[first1,last1) 和[first2,first2+(last1-first1))的一般内积，要提供初始值，当区间为空时，仍然能获得一个明确的结果。
+第一个版本会将两个区间的内积结果加上init。
 ```C++
     cout<<inner_product(iv.begin(),iv.end(),iv.begin(),10)<<endl;
     //65 10 + 1*1 + 2*2 + 3*3 + 4*4 + 5*5 
     cout<<inner_product(iv.begin(),iv.end(),iv.begin(),10,minus<int>(),plus<int>())<<endl;
     //-20 10 - 1+1 - 2+2 - 3+3 - 4+4 - 5+5 
 ``` 
+版本1
+```C++
+template<class InputIterator1,class InputIterator2,class T>
+T inner_product(InputIterator1 first1,InputIterator1 last1,InputIterator first2,T init){
+    //以第一个序列之元素为依据，将两个序列都走一遍
+    for(; first1 != last1; ++first1,++first2)
+        init = init + (*first1 * *first2); //执行连个序列的一般内积
+    return init;
+}
 
+版本2
+```C++
+template<class InputIterator1,class InputIterator2,class T,class BinaryOperation1,class BinaryOperation2>
+T inner_product(InputIterator1 first1,InputIterator1 last1,InputIterator2 first2,T init,BinaryOperation1 binary_op1,BinaryOperation2 binary_op2){
+    //以第一个序列元素为依据，将两个序列都走一遍
+    for( ; first1 != last1; ++first1,++first2)                                         
+        init = binary_op1(init,binary_op2(*first1,*first2));
+    return init;
+}
+
+```
+```
