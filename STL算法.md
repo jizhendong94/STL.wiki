@@ -3,6 +3,8 @@
 ```C++
 int ia[5]={1,2,3,4,5};
 vector<int> iv(ia,ia+5);
+
+ostream_iterator<int> oite(cout," "); //输出工具，目前把他理解为一个绑定到屏幕的迭代器。
 ```
 
 ## 6.3.1 accumulate
