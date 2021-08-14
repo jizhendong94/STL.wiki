@@ -119,7 +119,29 @@ OutputIterator _patial_sum(InputIterator first,InputIterator last,OutputIterator
 
 ```
 
+## 6.3.4 power
+这个算法由SGI专属，并不在stl的标准之列，用来计算某数的n幂次方
+```C++
+    cout<< power(10,3) <<endl;  //1000 10*10*10
+    cout<< power(10,3,plus<int>()) <<endl; // 3-  10+10+10
+```
 
+#6.3.5 iota
 
+```C++
+    int n = 3;
+    iota(iv.begin(),iv.end(),n);   //在指定区间填入n n+1 n+2 ....
+    for(int i=0;i<iv.size();i++)
+        cout<<iv[i]<<" ";   // 3 4 5 6 7 
 
+``` 
+版本1
+```C++
+//在区间填入value,value+1,value+2,value+3;
+template<class ForwardIterator first,ForwardIterator last,T value>
+void iota(ForwardIterator first,ForwardIterator last,T value){
+    while(first != last) *first++ = value++;
+}
+
+```
 
