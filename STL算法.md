@@ -67,7 +67,7 @@ T inner_product(InputIterator1 first1,InputIterator1 last1,InputIterator2 first2
 }
 
 ## 6.3.3 partial_sum
-
+算法partial_sum用来计算局部总和，他会将*first赋值给*result ,将*first 和 *(first+1) 的和赋值给*(result+1) ,
 
 ```C++
     partial_sum(iv.begin(),iv.end(),oite);
@@ -93,6 +93,27 @@ OutputInterator _partial_sum(InputIterator first,InputIterator last,OutputIterat
         value = value + *first;
         *++result = value;
     }
+    return ++result;
+}
+
+```
+
+版本2
+```C++
+template<class InputIterator,class OutputIterator,class BinaryOperation>
+OutputItrator partial_sum(InputIterator first,InputIterator last,OutputItrator result,BinaryOperation binary_op){
+    if(first == last) return result;
+    *result = *first
+    return _patial_sum(first,last,result,value_type(first),binary_op);
+}
+
+template<class InputIterator,class OutputInterator,class T,class BinaryOperation>
+OutputIterator _patial_sum(InputIterator first,InputIterator last,OutputIterator result,T*,BinaryOperation binary_op){
+    T value = *first;
+    while(++first != last){
+        value = binary_op(value,*first);
+        *++result = value;
+    }   
     return ++result;
 }
 
