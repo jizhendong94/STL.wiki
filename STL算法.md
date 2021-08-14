@@ -66,5 +66,14 @@ T inner_product(InputIterator1 first1,InputIterator1 last1,InputIterator2 first2
     return init;
 }
 
-```
+## 6.3.3 partial_sum
+
+
+```C++
+    partial_sum(iv.begin(),iv.end(),oite);
+    // 1 3 6 10 15 第n个元素是前n个旧元素的相加总计
+    
+    partial_sum(iv.begin(),iv.end(),oite,minus<int>());
+    //1 -1 -4 -8 -13 第n个元素是前n个旧元素的运算总计
+
 ```
