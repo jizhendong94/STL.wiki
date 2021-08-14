@@ -75,5 +75,30 @@ T inner_product(InputIterator1 first1,InputIterator1 last1,InputIterator2 first2
     
     partial_sum(iv.begin(),iv.end(),oite,minus<int>());
     //1 -1 -4 -8 -13 第n个元素是前n个旧元素的运算总计
+```
+
+版本1 
+```C++
+template<class InputIterator,class OutputInterator>
+OutputInterator partial_sum(InputIterator first,InputIterator last,OutputIterator result)
+{
+    if(first == last) return result;
+    *result = *first;
+    return _partial_sum(first,last,result,value_type(first));
+}
+template<class InputIterator,class OutputInterator,class T>
+OutputInterator _partial_sum(InputIterator first,InputIterator last,OutputIterator result,T*){
+    T value = *first;
+    while(++first != last){
+        value = value + *first;
+        *++result = value;
+    }
+    return ++result;
+}
 
 ```
+
+
+
+
+
