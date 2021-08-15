@@ -145,3 +145,29 @@ void iota(ForwardIterator first,ForwardIterator last,T value){
 
 ```
 
+# 6.4 基本算法
+
+```C++
+template<class T>
+struct display{
+    void operator()(const T&x ) const{
+        cout << x << ' ';
+    }   
+};
+
+    int ia[9] = {0,1,2,3,4,5,6,7,8};
+    vector<int> iv1(ia,ia+5);
+    vector<int> iv2(ia,ia+9);
+```
+
+## 6.4.1 mismatch
+用来比较两个序列，指出两者之间的第一个不匹配的点，返回一堆迭代器，分别指向两虚列中的不匹配点，如果两虚列的所有对应元素都匹配，返回的是两虚列各自的last迭代器。缺省情况下是以equality操作符来比较元素，但是第二个版本允许用户指定比较操作。如果第二个序列元素的个数比第一个序列多，多出的元素忽略不计，如果第二个序列比第一个序列的元素少，会发生未可预期的行为。
+
+```C++
+    //{0,1,2,3,4} vs {0,1,2,3,4,5,6,7,8}
+    cout<< *(mismatch(iv1.begin(),iv1.end(),iv2.begin()).first)<<endl;  // ?
+    cout<< *(mismatch(iv1.begin(),iv1.end(),iv2.begin()).second)<<endl;  // 5
+// 其中第一个迭代器指向第一区间的不匹配点，第二个迭代器指向第二区间的不匹配点。上述写法很危险，应该先判断迭代器是否不等于容器的end(),才可以做输出的操作
+
+```
+
