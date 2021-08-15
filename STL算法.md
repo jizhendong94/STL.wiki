@@ -199,7 +199,44 @@ pair<InputIterator1,InputIterator2>mismatch(InputIterator1 first1,InputIterator1
 
 ```
 
+## 6.4.2 equal
+如果两个序列在[first,last)区间内相等，equal返回true,如果第二列的元素较多，则多出来的元素不予考虑，因此，如果我们希望保证两个序列的元素完全相等，必须先判断其元素的个数是否相等。
 
+```C++
+if(vec1.size() == vec2.size() && equal(vec1.begin(),vec1.end(),vec2.begin()))
+或是使用容器提供的equality操作符，例如vec1 == vec2 ，如果第二序列的元素比第一个序列的元素少，这个算法会超越序列的尾端，造成不可预测的结果。
+```
 
+```C++
+    //如果两个序列在[first,last)区间内相等，equal()返回true
+    //如果第二个序列元素较多，多出来的元素不考虑
+    cout<< equal(iv1.begin(),iv1.end(),iv2.begin())<<endl;  //true  
+    cout<< equal(iv1.begin(),iv1.end(),&ia[3])<<endl;       //false   {0,1,2,3} 不等于{3,4,5，6，7}
+    cout<< equal(iv1.begin(),iv1.end(),&ia[3],less<int>())<<endl;   //true   {0,1,2,3,4} 小于 {3,4,5,6,7}
+    
+```
+版本1
+```C++
+template<class InputIterator1,class InputIterator2>
+inline bool equal(InputIterator1 first1,InputIterator1 last1,InputIterator2 first2){
+   for(;first1 != last1;++first1,++first2){
+        if(*first1 != *first2)
+           return false;
+    }
+    return true;
+}
+```
+版本2
+````C++
+template<class InputIterator1,class InputIterator2,class BinaryPredicate>
+inline bool equal(InputIterator1 first1,InputIterator1 last1,InputIterator2 first2,BinaryPredicate binary_pred){
+    for(;first1 != last1;++first1,++first1){
+        if(!binary_pred(*first1,*first2))
+            return false;
+    }           
+    return true;
+}
 
+````
 
+## 6.4.3 fill 
