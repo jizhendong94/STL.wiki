@@ -275,3 +275,56 @@ fill_n每次迭代进行的是覆写操作，座椅一旦操作区间超越了�
     for_each(ivb.begin(),ivb.end(),display<int>());
 ```
 
+## 6.4.5 iter_swap
+将两个ForwardIterators所指的对象对调，
+
+```C++
+    //v1 : { 7 7 7 9 9 }
+    vector<int>::iterator ite1 = iv1.begin(); // ite1 指向 7
+    vector<int>::iterator ite2 = ite1;
+
+    advance(ite2,3); //ite2 向后移动3个单位 指向9  
+    iter_swap(ite1,ite2); //将两个迭代器所指的元素对调
+    cout<< *ite1 << " " << *ite2 << endl; // 9 7 
+    for_each(iv1.begin(),iv1.end(),display<int>());  // 9 7 7 7 9 
+```
+```C++
+template<class ForwardIterator1,class ForwardIterator2>
+inline void iter_swap(ForwardIterator1 a,ForwardIterator2 b){
+    _iter_swap(a,b,value_type(a));
+}
+
+template<class ForwardIterator1,class ForwardIterator2,class T>
+inline void _iter_swap(ForwardIterator1 a,ForwardIterator2 b,T*){
+    T tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+```
+iter_swap() 是迭代器之value_type 排上用场的一个好例子，该函数必须知道迭代器的value_type，才能够据此声明一个对象，用来暂时存放迭代器所指的对象。为此，上述代码特别设计了一个双层结构，第一层调用第二层，并且多出了一个额外的参数value_type(a),这样一来，第二层就由value_type可以用了，乍看一下你会觉得这个额外的参数在调用段和接收端的类型
+感到诧异，调用端是value_type(a),接收端却是T*，只要找出value_type的定义看看，就不奇怪了。
+
+```C++
+template<class Iterator>
+inline typename iterator_traits<Iterator>::value_type*
+value_type(const Iterator&){
+    return static_cast<typename iterator_traits<Iterator>::value_type*>(0);
+}
+//这种双层结构在SGI的源代码中十分普遍，但却并非必要，可以直接这么写
+
+template<class ForwardIterator1,class ForwardIterator2>
+inline void iter_swap(ForwardIterator1 a,ForwardIterator2 b){
+    //_iter_swap(a,b,value_type(a));
+    typename iterator_tarits<ForwardIterator1>::value_type tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+```
+
+## 6.4.6 lexicographical_compare
+
+
+
+
+
