@@ -240,3 +240,31 @@ inline bool equal(InputIterator1 first1,InputIterator1 last1,InputIterator2 firs
 ````
 
 ## 6.4.3 fill 
+
+fill 将[first,last)内所有元素该填新的值
+fill_n 将[first,last)内的前n个元素该填新的值
+
+```C++
+    fill(iv1.begin(),iv1.end(),9);  //区间内全部填9
+    for_each(iv1.begin(),iv1.end(),display<int>());  // 9 9 9 9 9 
+
+    fill_n(iv1.begin(),3,7);     //从迭代器指定位置开始，填3个7  
+    for_each(iv1.begin(),iv1.end(),display<int>());  // 7 7 7 9 9 
+```
+
+```C++
+template<class ForwardIterator,class T>
+void fill(ForwardIterator first,ForwardIterator last,const T& value){
+    for(; first != last; ++first)
+        *first = value;
+}
+
+template<class OutputIterator,class Size,class T>
+OutputIterator fill_n(OutputIterator first,Size n,const T& value){
+    for(;n > 0 ; --n, ++first)
+        *first = value;
+    return first;
+}
+
+```
+
