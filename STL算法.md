@@ -267,4 +267,11 @@ OutputIterator fill_n(OutputIterator first,Size n,const T& value){
 }
 
 ```
+fill_n每次迭代进行的是覆写操作，座椅一旦操作区间超越了容器的大小，就会造成不可预知的后果，解决的办法之一，利用inserter()产生一个具有插入(insert)而非覆写的(overwrite)的能力的迭代器，inserter()可产生一个用来修饰迭代器的配接器，具体用法如下：
+```C++
+    int ib[3]={0,1,2};
+    vector<int>ivb(ib,ib+3);
+    fill_n(inserter(ivb,ivb.begin()),5,7);  // 7 7 7 7 7 0 1 2 
+    for_each(ivb.begin(),ivb.end(),display<int>());
+```
 
