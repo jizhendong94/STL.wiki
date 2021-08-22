@@ -138,7 +138,7 @@ OutputIterator set_difference(InputIterator1 first1,InputIterator1 last1,
 
 ```
 
-##1.4 set_symmetric_difference
+## 1.4 set_symmetric_difference
 构造S1,S2之对称差集，也就是说构造出集合(s1-s2)U(s2-s1),
 ```C++
 template<class InputIterator1,class InputIterator2,class OutputIterator>
