@@ -140,3 +140,27 @@ OutputIterator set_difference(InputIterator1 first1,InputIterator1 last1,
 
 ##1.4 set_symmetric_difference
 构造S1,S2之对称差集，也就是说构造出集合(s1-s2)U(s2-s1),
+```C++
+template<class InputIterator1,class InputIterator2,class OutputIterator>
+OutputIterator set_symmetric_difference(InputIterator1 first1,InputIterator1 last1,
+        InputIterator2 first2,InputIterator2 last2,
+        OutputIterator result){
+    while(first1 != last1 && first2 != last2){
+        if(*first1 < *first2){
+            *result = *first1;
+            ++first1;
+            ++result;
+        }else if(*first2 < *first1){
+            *result = *first2;
+            ++first2;
+            ++result;
+        }else{
+            ++first1;
+            ++first2;
+        }
+    }
+    return copy(first2,last2,copy(first1,last1,result));
+
+}
+
+```
